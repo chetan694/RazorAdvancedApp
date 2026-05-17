@@ -1,0 +1,46 @@
+﻿@page
+@model RazorAdvancedApp.Pages.Products.IndexModel
+
+<h2>Add Product</h2>
+
+<form method="post">
+
+    <div>
+        <label>Product ID</label>
+        <input asp-for="Product.ProductID" />
+    </div>
+
+    <div>
+        <label>Name</label>
+        <input asp-for="Product.Name" />
+    </div>
+
+    <div>
+        <label>Description</label>
+        <input asp-for="Product.Description" />
+    </div>
+
+    <h3>Categories</h3>
+
+    <div>
+        <input name="Product.Categories[0].CategoryID" placeholder="Category ID" />
+        <input name="Product.Categories[0].CategoryName" placeholder="Category Name" />
+    </div>
+
+    <div>
+        <input name="Product.Categories[1].CategoryID" placeholder="Category ID" />
+        <input name="Product.Categories[1].CategoryName" placeholder="Category Name" />
+    </div>
+
+    <button type="submit">Save Product</button>
+
+</form>
+
+<hr />
+
+<h2>Product List</h2>
+
+@foreach (var item in RazorAdvancedApp.Pages.Products.IndexModel.Products)
+{
+    <partial name="_ProductSummary" model="item" />
+}
